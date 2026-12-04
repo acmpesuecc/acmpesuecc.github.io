@@ -1,0 +1,58 @@
+# Builds the site with Anna and deploys it to GitHub Pages.
+name: Deploy Anna site to Pages
+
+on:
+  push:
+    branches: ['new-site']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: 'pages'
+  cancel-in-progress: false
+
+env:
+  ANNA_VERSION: v5.0.0-rc-2
+  ANNA_SHA256: 99eeb77d36d488fb596b8c1d70e0d7b85707eef6dde850988f59a9d5614ac1a3
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Anna
+        run: |
+          curl -sSL -o anna.tar.gz "https://github.com/anna-ssg/anna/releases/download/${ANNA_VERSION}/anna_Linux_x86_64.tar.gz"
+          echo "${ANNA_SHA256}  anna.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/anna" && tar -xzf anna.tar.gz -C "$RUNNER_TEMP/anna" && rm anna.tar.gz
+          "$RUNNER_TEMP/anna/anna" --version
+
+      - name: Build with Anna
+        run: |
+          # Anna offers to create a starter site if ./site is missing, so run it from an empty folder
+          mkdir -p "$RUNNER_TEMP/cwd/site" && cd "$RUNNER_TEMP/cwd"
+          "$RUNNER_TEMP/anna/anna" -p "$GITHUB_WORKSPACE" 2>&1 | tee "$RUNNER_TEMP/anna.log"
+          if grep -q "FTL" "$RUNNER_TEMP/anna.log"; then exit 1; fi
+          test -f "$GITHUB_WORKSPACE/rendered/index.html"
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: rendered
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

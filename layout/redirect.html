@@ -1,0 +1,17 @@
+{{ define "redirect" }}
+{{ $PageData := index .DeepDataMerge.Pages .PageURL }}
+{{ $To := "" }}{{ range $PageData.Frontmatter.CustomFields }}{{ if .redirect }}{{ $To = .redirect }}{{ end }}{{ end }}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content="0; url={{ $To }}" />
+    <link rel="canonical" href="{{ $To }}" />
+    <title>{{ $PageData.Frontmatter.Title }} | ACM PESUECC</title>
+</head>
+<body>
+    <p>Redirecting… If not, <a href="{{ $To }}">click here</a>.</p>
+</body>
+</html>
+{{ end }}
