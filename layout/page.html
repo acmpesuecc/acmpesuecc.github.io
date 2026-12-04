@@ -20,8 +20,8 @@
 
             {{range $collection, $PostSet := .DeepDataMerge.CollectionsMap}}
             {{if eq (printf "%s" $collection) "posts/index.html"}}
-                {{range $i, $Post := $PostSet}}{{if lt $i 5}}{{with $Post}}
-                <article class="post-preview">
+                {{range $i, $Post := $PostSet}}{{if true}}{{with $Post}}
+                <article class="post-preview" data-date="{{.Date}}">
                     <h2>
                         <a href="/{{.CompleteURL}}">{{.Frontmatter.Title}}</a>
                     </h2>
@@ -36,6 +36,16 @@
                 {{end}}{{end}}{{end}}
             {{end}}
             {{end}}
+            <script>
+                // Anna renders this list before it sorts collections, so sort newest-first here
+                // and keep the latest 5. Remove once Anna can sort in templates.
+                (function () {
+                    var section = document.currentScript.parentElement;
+                    var posts = Array.prototype.slice.call(section.querySelectorAll("article.post-preview"));
+                    posts.sort(function (a, b) { return Number(b.dataset.date) - Number(a.dataset.date); });
+                    posts.forEach(function (el, i) { el.remove(); if (i < 5) section.insertBefore(el, document.currentScript); });
+                })();
+            </script>
         </section>
         {{else}}
         <article class="content-page">
