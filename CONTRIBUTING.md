@@ -31,9 +31,7 @@ We follow [conventional commit](https://www.conventionalcommits.org/en/v1.0.0/) 
 - Before opening a PR, ensure **all local checks pass**:
 
   ```bash
-  npm run lint
-  npm run format:fix
-  npm run build
+  anna -p /path/to/acmpesuecc.github.io   # must finish with no FTL errors
   ```
 
 - **Do not** deviate from the Pull Request format.

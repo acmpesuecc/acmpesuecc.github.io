@@ -4,38 +4,42 @@ The official website for the ACM PES Student Chapter!
 
 ## Setup
 
-### Clone and install
+The site is built with [Anna](https://github.com/anna-ssg/anna), the club's static site generator (tested on `v5.0.0-rc-2`).
 
-**NOTE:** Do ensure you have the latest versions of **Node.js** and **npm** available locally.
+### Get Anna
+
+Download the build for your OS from the [Anna releases page](https://github.com/anna-ssg/anna/releases) and extract it.
+
+### Clone
 
 ```bash
 git clone https://github.com/acmpesuecc/acmpesuecc.github.io.git
-cd acmpesuecc.github.io
-npm install
 ```
 
 ### Run the development server
 
-```bash
-npm run dev
-```
-
-Then, visit [http://localhost:3000](http://localhost:3000) on your browser
-
-### Verify code quality
+Anna offers to create a starter site if the folder you run it from has no `site/` directory, so run it from an empty folder and point it at the repo with `-p`:
 
 ```bash
-npm run lint
-npm run format
-npm run format:fix
+mkdir -p ~/anna-scratch/site && cd ~/anna-scratch
+/path/to/anna -p /path/to/acmpesuecc.github.io -s
 ```
+
+Then visit [http://localhost:8000](http://localhost:8000).
 
 ### Build for production
 
 ```bash
-npm run build
-npm run start
+/path/to/anna -p /path/to/acmpesuecc.github.io
 ```
+
+The site is written to `rendered/`. Pushes to `new-site` are built and deployed by `.github/workflows/anna.yml`.
+
+### Layout
+
+- `content/` — pages and posts in Markdown
+- `layout/` — Go templates and `config.json`
+- `static/` — CSS, scripts and images (served under `/static/`)
 
 ## Contributing
 
