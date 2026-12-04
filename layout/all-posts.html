@@ -15,12 +15,9 @@
                     <a href="/{{$Post.CompleteURL}}">{{$Post.Frontmatter.Title}}</a>
                 </h2>
                 <div class="post-preview-meta">
-                    <p class="post-authors">{{join $Post.Frontmatter.Authors ", "}}</p>
+                    <p class="post-authors">{{range $i, $x := $Post.Frontmatter.Authors}}{{if $i}}, {{end}}{{$x}}{{end}}</p>
                     <p class="post-description">{{$Post.Frontmatter.Description}}</p>
                 </div>
-                <a class="post-excerpt" href="/{{$Post.CompleteURL}}">
-                    {{truncate (plainText $Post.Body) 200}}
-                </a>
                 <p class="post-tags">
                     {{range $Post.Frontmatter.Tags}}#{{.}} {{end}}
                 </p>

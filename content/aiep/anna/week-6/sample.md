@@ -1,8 +1,6 @@
 ---
 title: 'Week 6 Report'
-lead:
 date:
-summary:
 layout: aiep-week
 ---
 

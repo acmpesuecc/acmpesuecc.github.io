@@ -4,7 +4,7 @@
       "About": "/about.html"
     },
     {
-      "Posts": "/collections/posts.html"
+      "Posts": "/posts/index.html"
     },
     {
       "AIEP": "/aiep.html"
@@ -24,8 +24,8 @@
     "email": "mailto:acmpesuecc@pes.edu"
   },
   "collectionLayouts": {
-    "collections/posts.html": "all-posts",
-    "collections/aiep-2026.html": "aiep-grid",
-    "collections/aiep-2024.html": "aiep-grid"
+    "posts/index.html": "all-posts",
+    "aiep-2026/index.html": "aiep-grid",
+    "aiep-2024/index.html": "aiep-grid"
   }
 }

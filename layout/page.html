@@ -1,5 +1,5 @@
 {{ define "page"}}
-{{$PageData := index .DeepDataMerge.Templates .PageURL}}
+{{$PageData := index .DeepDataMerge.Pages .PageURL}}
 {{ template "head" .}}
 
 <body>
@@ -8,7 +8,7 @@
     <main class="page-shell">
         {{if eq (printf "%s" .PageURL) "index.html"}}
         <section class="home-hero">
-            <img src="/acm_big_logo.png" alt="ACM Logo" />
+            <img src="/static/images/acm_big_logo.png" alt="ACM Logo" />
         </section>
 
         <section class="intro">
@@ -19,24 +19,21 @@
             <h1>RECENT POSTS</h1>
 
             {{range $collection, $PostSet := .DeepDataMerge.CollectionsMap}}
-            {{if eq (printf "%s" $collection) "collections/posts.html"}}
-                {{range first $PostSet 5}}
+            {{if eq (printf "%s" $collection) "posts/index.html"}}
+                {{range $i, $Post := $PostSet}}{{if lt $i 5}}{{with $Post}}
                 <article class="post-preview">
                     <h2>
                         <a href="/{{.CompleteURL}}">{{.Frontmatter.Title}}</a>
                     </h2>
                     <div class="post-preview-meta">
-                        <p class="post-authors">{{join .Frontmatter.Authors ", "}}</p>
+                        <p class="post-authors">{{range $i, $x := .Frontmatter.Authors}}{{if $i}}, {{end}}{{$x}}{{end}}</p>
                         <p class="post-description">{{.Frontmatter.Description}}</p>
                     </div>
-                    <a class="post-excerpt" href="/{{.CompleteURL}}">
-                        {{truncate (plainText .Body) 200}}
-                    </a>
                     <p class="post-tags">
                         {{range .Frontmatter.Tags}}#{{.}} {{end}}
                     </p>
                 </article>
-                {{end}}
+                {{end}}{{end}}{{end}}
             {{end}}
             {{end}}
         </section>

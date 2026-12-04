@@ -1,5 +1,5 @@
 {{ define "aiep-week"}}
-{{$PageData := index .DeepDataMerge.Templates .PageURL}}
+{{$PageData := index .DeepDataMerge.Pages .PageURL}}
 {{ template "head" .}}
 
 <body>
@@ -12,15 +12,15 @@
                 {{if $PageData.Frontmatter.Date}}
                 <p class="week-report-date">{{$PageData.Frontmatter.Date}}</p>
                 {{end}}
-                {{if $PageData.Frontmatter.Lead}}
-                <p class="week-report-lead">{{$PageData.Frontmatter.Lead}} &amp; team</p>
+                {{if $PageData.Frontmatter.Authors}}
+                <p class="week-report-lead">{{range $i, $x := $PageData.Frontmatter.Authors}}{{if $i}}, {{end}}{{$x}}{{end}} &amp; team</p>
                 {{end}}
             </div>
 
-            {{if $PageData.Frontmatter.Summary}}
+            {{if $PageData.Frontmatter.Description}}
             <div class="week-report-tldr">
                 <h2>TL;DR</h2>
-                <p>{{$PageData.Frontmatter.Summary}}</p>
+                <p>{{$PageData.Frontmatter.Description}}</p>
             </div>
             {{end}}
 

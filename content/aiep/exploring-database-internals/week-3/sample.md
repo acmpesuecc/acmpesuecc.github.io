@@ -1,8 +1,6 @@
 ---
 title: 'Week 3 Report'
-lead:
 date:
-summary:
 layout: aiep-week
 ---
 

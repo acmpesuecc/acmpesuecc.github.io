@@ -1,8 +1,8 @@
 ---
 title: Learning the toolchain
-lead: Sriprad Potukuchi
+authors: ['Sriprad Potukuchi']
 date: 2024-03-24
-summary: The mentees learnt git and make!
+description: The mentees learnt git and make!
 layout: aiep-week
 ---
 

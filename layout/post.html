@@ -1,5 +1,5 @@
 {{ define "post"}}
-{{$PageData := index .DeepDataMerge.Templates .PageURL}}
+{{$PageData := index .DeepDataMerge.Pages .PageURL}}
 {{ template "head" .}}
 
 <body>
@@ -13,7 +13,7 @@
                     <p>{{$PageData.Frontmatter.Date}}</p>
                     <p>{{range $PageData.Frontmatter.Tags}}#{{.}} {{end}}</p>
                 </div>
-                <p class="post-authors">{{join $PageData.Frontmatter.Authors ", "}}</p>
+                <p class="post-authors">{{range $i, $x := $PageData.Frontmatter.Authors}}{{if $i}}, {{end}}{{$x}}{{end}}</p>
             </header>
 
             <div class="post-body">

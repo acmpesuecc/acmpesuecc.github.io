@@ -1,5 +1,5 @@
 {{ define "aiep-project"}}
-{{$PageData := index .DeepDataMerge.Templates .PageURL}}
+{{$PageData := index .DeepDataMerge.Pages .PageURL}}
 {{ template "head" .}}
 
 <body>
@@ -13,10 +13,14 @@
             </div>
 
             <h2 class="aiep-section-heading">Weekly Reports</h2>
-            {{if $PageData.Frontmatter.Weeks}}
+            {{$HasWeeks := false}}
+            {{range $f := $PageData.Frontmatter.CustomFields}}{{if $f.week}}{{$HasWeeks = true}}{{end}}{{end}}
+            {{if $HasWeeks}}
             <div class="week-grid">
-                {{range $i, $WeekURL := $PageData.Frontmatter.Weeks}}
-                <a class="week-box" href="/{{$WeekURL}}"><em>Week - {{add1 $i}}</em></a>
+                {{range $f := $PageData.Frontmatter.CustomFields}}
+                {{if $f.week}}
+                <a class="week-box" href="/{{$f.week}}"><em>{{$f.label}}</em></a>
+                {{end}}
                 {{end}}
             </div>
             {{else}}
@@ -25,16 +29,18 @@
 
             <h2 class="aiep-section-heading">Meet the Team</h2>
             <div class="team-grid">
-                {{range $PageData.Frontmatter.Leads}}
+                {{range $PageData.Frontmatter.Authors}}
                 <div class="team-member team-lead">
                     <span class="team-role">Team Lead</span>
                     <span class="team-name">{{.}}</span>
                 </div>
                 {{end}}
-                {{range $PageData.Frontmatter.Members}}
+                {{range $f := $PageData.Frontmatter.CustomFields}}
+                {{if $f.member}}
                 <div class="team-member">
-                    <span class="team-name">{{.}}</span>
+                    <span class="team-name">{{$f.member}}</span>
                 </div>
+                {{end}}
                 {{end}}
             </div>
         </article>

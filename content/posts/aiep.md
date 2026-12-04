@@ -8,7 +8,7 @@ date: '2024-02-18'
 layout: post
 ---
 
-![](/aiep2024.jpeg)
+![](/static/images/aiep2024.jpeg)
 
 Want to broaden your horizons or find a new domain to be passionate about? Well look no further, ACM PESU-ECC is back with another iteration of AIEP! 🥳
 

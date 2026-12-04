@@ -1,8 +1,8 @@
 ---
 title: Display CHIP-8 screen on a window
-lead: Sriprad Potukuchi
+authors: ['Sriprad Potukuchi']
 date: 2024-03-24
-summary: The linker has been conquered, raylib flawlessly integrated with the project and made some good use of!
+description: The linker has been conquered, raylib flawlessly integrated with the project and made some good use of!
 layout: aiep-week
 ---
 

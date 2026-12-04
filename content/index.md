@@ -1,5 +1,6 @@
 ---
 title: Home
+layout: page
 description: "ACM Student Chapter at PES University, Electronic City Campus"
 ---
 
