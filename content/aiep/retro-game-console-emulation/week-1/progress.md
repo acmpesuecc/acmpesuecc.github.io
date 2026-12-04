@@ -1,7 +1,7 @@
 ---
 title: Learning the toolchain
 lead: Sriprad Potukuchi
-date: 24 March 2024
+date: 2024-03-24
 summary: The mentees learnt git and make!
 layout: aiep-week
 ---

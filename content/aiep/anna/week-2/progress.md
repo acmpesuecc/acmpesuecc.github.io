@@ -1,7 +1,7 @@
 ---
 title: Week-2 Progress
 lead:
-date: 25 March 2024
+date: 2024-03-25
 summary: Goroutines and Parallel rendering
 layout: aiep-week
 ---
