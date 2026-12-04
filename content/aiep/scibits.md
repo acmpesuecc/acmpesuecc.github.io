@@ -2,10 +2,11 @@
 title: 'SciBits: A hardware implementation of a Scientific Calculator'
 description: 'A hardware implementation of a Scientific Calculator'
 collections: [aiep-2026]
-leads: ['Keval Pattani', 'Pranav M']
-members: ['Pranav K']
+authors: ['Keval Pattani', 'Pranav M']
 date: '2026-01-01'
 layout: aiep-project
+customFields:
+  - member: 'Pranav K'
 ---
 
 A hardware-centric project aiming to design a Scientific Calculator using Verilog (RTL). The calculator will support basic arithmetic operations alongside advanced features like statistical calculations and polynomial equation solving.

@@ -1,19 +1,20 @@
 {{ define "head" }}
 <!-- If the template for a particular url does not exist(posts.html), setting it to the specific page template data -->
-{{ $PageData := index .DeepDataMerge.Templates .PageURL }} {{if eq $PageData nil
-}} {{ $PageData = .TemplateData }} {{end}}
+{{ $PageData := index .DeepDataMerge.Pages .PageURL }}
+{{ if not $PageData.CompleteURL }}{{ $PageData = index .DeepDataMerge.Collections .PageURL }}{{ end }}
+{{ if not $PageData.CompleteURL }}{{ $PageData = index .DeepDataMerge.Tags .PageURL }}{{ end }}
 
 <!doctype html>
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>{{if $PageData.Frontmatter.Title}}{{$PageData.Frontmatter.Title}} | {{end}}{{.DeepDataMerge.LayoutConfig.SiteTitle}}</title>
+        <title>{{if $PageData.Frontmatter.Title}}{{$PageData.Frontmatter.Title}} | {{end}}{{.DeepDataMerge.Config.SiteTitle}}</title>
         <meta name="darkreader-lock" />
-        <link rel="icon" href="/acmshortlogo.png" />
+        <link rel="icon" href="/static/images/acmshortlogo.png" />
         <link
             rel="preload stylesheet"
-            href="{{.DeepDataMerge.LayoutConfig.ThemeURL}}"
+            href="{{.DeepDataMerge.Config.ThemeURL}}"
             as="style"
         />
 
@@ -34,7 +35,7 @@
         </script>
         {{ end }} {{range $PageData.Frontmatter.JSFiles}}
         <script src="/static/scripts/{{.}}" defer></script>
-        {{end}} {{range .DeepDataMerge.LayoutConfig.SiteScripts}}
+        {{end}} {{range .DeepDataMerge.Config.SiteScripts}}
         <script src="/static/scripts/{{.}}" defer></script>
         {{end}}
 

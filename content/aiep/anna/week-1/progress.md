@@ -1,8 +1,7 @@
 ---
 title: Week-1 Progress
-lead:
 date: 2024-03-18
-summary: Bootstrap our Static Site Generator
+description: Bootstrap our Static Site Generator
 layout: aiep-week
 ---
 

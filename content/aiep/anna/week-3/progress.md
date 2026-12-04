@@ -1,8 +1,7 @@
 ---
 title: Week-3 Progress
-lead:
 date: 2024-04-01
-summary: A Test Driven Approach
+description: A Test Driven Approach
 layout: aiep-week
 ---
 

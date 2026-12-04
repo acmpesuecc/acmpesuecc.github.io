@@ -2,10 +2,15 @@
 title: 'CIReM: An experimental ML research project'
 description: 'An experimental ML research project'
 collections: [aiep-2026]
-leads: ['Lakshit Talreja', 'Hemanth Andey']
-members: ['Arjun Mohan Gowda', 'Atreya B Deshpande', 'Prabodh Bharadwaj', 'Laxmi Karthikeya Gollapudi', 'Shivangi Tiwari']
+authors: ['Lakshit Talreja', 'Hemanth Andey']
 date: '2026-01-06'
 layout: aiep-project
+customFields:
+  - member: 'Arjun Mohan Gowda'
+  - member: 'Atreya B Deshpande'
+  - member: 'Prabodh Bharadwaj'
+  - member: 'Laxmi Karthikeya Gollapudi'
+  - member: 'Shivangi Tiwari'
 ---
 
 CIReM, a project that... doesn't quite know how it got its name.

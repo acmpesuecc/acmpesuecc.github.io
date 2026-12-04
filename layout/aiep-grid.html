@@ -6,14 +6,14 @@
     {{template "header" .}}
 
     <main class="page-shell">
-        {{$Year := trimSuffix (trimPrefix (printf "%s" .PageURL) "collections/aiep-") ".html"}}
+        {{$Year := cutSuffix (cutPrefix (toString .PageURL) "aiep-") "/index.html"}}
         <section class="aiep-hero">
             {{if eq $Year "2026"}}
             <h1 class="aiep-heading">Explore AIEP {{$Year}}</h1>
             {{else}}
             <h1 class="aiep-heading">AIEP {{$Year}} - Archive</h1>
             {{end}}
-            <img src="/aiep2024.jpeg" alt="AIEP" class="aiep-hero-img" />
+            <img src="/static/images/aiep2024.jpeg" alt="AIEP" class="aiep-hero-img" />
 
             {{if ne $Year "2026"}}
             <div class="aiep-archive">
@@ -29,8 +29,8 @@
             <div class="project-card">
                 <a href="/{{$Project.CompleteURL}}">
                     <h2 class="project-card-title">{{$Project.Frontmatter.Title}}</h2>
-                    {{if $Project.Frontmatter.Leads}}
-                    <h2 class="project-card-leads">Team Lead{{if gt (len $Project.Frontmatter.Leads) 1}}s{{end}} - {{join $Project.Frontmatter.Leads ", "}}</h2>
+                    {{if $Project.Frontmatter.Authors}}
+                    <h2 class="project-card-leads">Team Lead{{if gt (len $Project.Frontmatter.Authors) 1}}s{{end}} - {{range $i, $x := $Project.Frontmatter.Authors}}{{if $i}}, {{end}}{{$x}}{{end}}</h2>
                     {{end}}
                 </a>
             </div>
